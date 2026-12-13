@@ -1,0 +1,508 @@
+{
+  "info": {
+    "name": "BookPulse REST API",
+    "description": "BookPulse başarılı ve hatalı API test senaryoları.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "seedId",
+      "value": "a1000000-0000-4000-8000-000000000001"
+    },
+    {
+      "key": "itemId",
+      "value": ""
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const expected = Number(pm.info.requestName.match(/^\\[(\\d+)\\]/)[1]);",
+          "pm.test('HTTP durum kodu: ' + expected, function () {",
+          "    pm.response.to.have.status(expected);",
+          "});",
+          "pm.test('JSON yanıt kontrolü', function () {",
+          "    pm.response.to.be.json;",
+          "    pm.expect(pm.response.json().success).to.eql(expected < 400);",
+          "});"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Listeleme ve Arama",
+      "item": [
+        {
+          "name": "[200] Sunucu kontrolü",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/"
+          }
+        },
+        {
+          "name": "[200] Tüm kaynakları listele",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/items"
+          }
+        },
+        {
+          "name": "[200] ID ile kaynak getir",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/items/{{seedId}}"
+          }
+        },
+        {
+          "name": "[200] Başlığa göre arama",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/items/search?keyword=CLEAN"
+          }
+        },
+        {
+          "name": "[200] Açıklamaya göre arama",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/items/search?keyword=middleware"
+          }
+        },
+        {
+          "name": "[200] Sorumluya göre listele",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/items/assignee/Ahmet%20Y%C4%B1lmaz"
+          }
+        },
+        {
+          "name": "[200] Sonuç bulunamayan arama",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/items/search?keyword=xyz987654"
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Filtreleme ve Sayfalama",
+      "item": [
+        {
+          "name": "[200] Duruma göre filtrele",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/items?status=available"
+          }
+        },
+        {
+          "name": "[200] Önceliğe göre filtrele",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/items?priority=high"
+          }
+        },
+        {
+          "name": "[200] Artan tarih sıralaması",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/items?sort=createdAt"
+          }
+        },
+        {
+          "name": "[200] Azalan tarih sıralaması",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/items?sort=-createdAt"
+          }
+        },
+        {
+          "name": "[200] Sayfalama",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/items?page=1&limit=2"
+          }
+        },
+        {
+          "name": "[200] Birleşik filtreleme",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/items?status=available&priority=high&sort=-createdAt&page=1&limit=2"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - CRUD İşlemleri",
+      "item": [
+        {
+          "name": "[201] Yeni kaynak oluştur",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const item = pm.response.json().data;",
+                  "    pm.collectionVariables.set('itemId', item.id);",
+                  "    pm.test('Varsayılan durum available', function () {",
+                  "        pm.expect(item.status).to.eql('available');",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Postman Test Kitabı\",\n  \"description\": \"Otomatik API test kaydı.\",\n  \"priority\": \"medium\",\n  \"assignee\": \"Test Kullanıcısı\"\n}"
+            },
+            "url": "{{baseUrl}}/items"
+          }
+        },
+        {
+          "name": "[200] Oluşturulan kaydı getir",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/items/{{itemId}}"
+          }
+        },
+        {
+          "name": "[200] Kaydı güncelle",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Güncellenmiş Test Kitabı\",\n  \"description\": \"Test kaydı güncellendi.\",\n  \"status\": \"borrowed\",\n  \"priority\": \"high\",\n  \"assignee\": \"Mehmet Kaya\"\n}"
+            },
+            "url": "{{baseUrl}}/items/{{itemId}}"
+          }
+        },
+        {
+          "name": "[200] Güncellenen kaydı getir",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/items/{{itemId}}"
+          }
+        },
+        {
+          "name": "[200] Kaydı sil",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/items/{{itemId}}"
+          }
+        },
+        {
+          "name": "[404] Silinen kaydı getir",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/items/{{itemId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - Validation Hataları",
+      "item": [
+        {
+          "name": "[400] Eksik alanlar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": "{{baseUrl}}/items"
+          }
+        },
+        {
+          "name": "[400] Geçersiz başlık",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"AB\",\"description\":\"Test açıklaması\",\"priority\":\"high\",\"assignee\":\"Ahmet\"}"
+            },
+            "url": "{{baseUrl}}/items"
+          }
+        },
+        {
+          "name": "[400] Geçersiz açıklama",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Test Kitabı\",\"description\":\"ABC\",\"priority\":\"high\",\"assignee\":\"Ahmet\"}"
+            },
+            "url": "{{baseUrl}}/items"
+          }
+        },
+        {
+          "name": "[400] Eksik priority",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Test Kitabı\",\"description\":\"Test açıklaması\",\"assignee\":\"Ahmet\"}"
+            },
+            "url": "{{baseUrl}}/items"
+          }
+        },
+        {
+          "name": "[400] Boş priority",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Test Kitabı\",\"description\":\"Test açıklaması\",\"priority\":\"\",\"assignee\":\"Ahmet\"}"
+            },
+            "url": "{{baseUrl}}/items"
+          }
+        },
+        {
+          "name": "[400] Geçersiz priority",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Test Kitabı\",\"description\":\"Test açıklaması\",\"priority\":\"urgent\",\"assignee\":\"Ahmet\"}"
+            },
+            "url": "{{baseUrl}}/items"
+          }
+        },
+        {
+          "name": "[400] Boş assignee",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Test Kitabı\",\"description\":\"Test açıklaması\",\"priority\":\"high\",\"assignee\":\"\"}"
+            },
+            "url": "{{baseUrl}}/items"
+          }
+        },
+        {
+          "name": "[400] Geçersiz status",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Test Kitabı\",\"description\":\"Test açıklaması\",\"priority\":\"high\",\"assignee\":\"Ahmet\",\"status\":\"completed\"}"
+            },
+            "url": "{{baseUrl}}/items"
+          }
+        },
+        {
+          "name": "[400] Geçersiz veri tipi",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":123,\"description\":\"Test açıklaması\",\"priority\":\"high\",\"assignee\":\"Ahmet\"}"
+            },
+            "url": "{{baseUrl}}/items"
+          }
+        },
+        {
+          "name": "[400] Geçersiz PUT isteği",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"AB\",\"priority\":\"urgent\"}"
+            },
+            "url": "{{baseUrl}}/items/{{seedId}}"
+          }
+        },
+        {
+          "name": "[400] Bozuk JSON",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Test Kitabı\",}"
+            },
+            "url": "{{baseUrl}}/items"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - Query Parametre Hataları",
+      "item": [
+        {
+          "name": "[400] Geçersiz status filtresi",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/items?status=completed"
+          }
+        },
+        {
+          "name": "[400] Geçersiz priority filtresi",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/items?priority=urgent"
+          }
+        },
+        {
+          "name": "[400] Geçersiz sıralama",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/items?sort=title"
+          }
+        },
+        {
+          "name": "[400] Geçersiz sayfa",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/items?page=0"
+          }
+        },
+        {
+          "name": "[400] Geçersiz limit",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/items?limit=-1"
+          }
+        },
+        {
+          "name": "[400] Boş arama kelimesi",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/items/search?keyword="
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 - Not Found Hataları",
+      "item": [
+        {
+          "name": "[404] Bulunmayan kaydı getir",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/items/not-found"
+          }
+        },
+        {
+          "name": "[404] Bulunmayan kaydı güncelle",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Test Kitabı\",\"description\":\"Test açıklaması\",\"priority\":\"high\",\"assignee\":\"Ahmet\"}"
+            },
+            "url": "{{baseUrl}}/items/not-found"
+          }
+        },
+        {
+          "name": "[404] Bulunmayan kaydı sil",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/items/not-found"
+          }
+        },
+        {
+          "name": "[404] Bulunmayan endpoint",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/books"
+          }
+        }
+      ]
+    }
+  ]
+}

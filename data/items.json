@@ -1,0 +1,102 @@
+[
+  {
+    "id": "a1000000-0000-4000-8000-000000000001",
+    "title": "Clean Code",
+    "description": "Temiz ve sürdürülebilir kod yazma prensipleri.",
+    "status": "available",
+    "priority": "high",
+    "assignee": "Ahmet Yılmaz",
+    "createdAt": "2026-12-01T09:00:00.000Z",
+    "updatedAt": "2026-12-01T09:00:00.000Z"
+  },
+  {
+    "id": "a1000000-0000-4000-8000-000000000002",
+    "title": "Node.js Design Patterns",
+    "description": "Node.js tasarım desenleri ve uygulama mimarileri.",
+    "status": "borrowed",
+    "priority": "high",
+    "assignee": "Mehmet Kaya",
+    "createdAt": "2026-12-02T10:00:00.000Z",
+    "updatedAt": "2026-12-02T10:00:00.000Z"
+  },
+  {
+    "id": "a1000000-0000-4000-8000-000000000003",
+    "title": "JavaScript: The Good Parts",
+    "description": "JavaScript dilinin temel ve etkili özellikleri.",
+    "status": "available",
+    "priority": "medium",
+    "assignee": "Ayşe Demir",
+    "createdAt": "2026-12-03T11:00:00.000Z",
+    "updatedAt": "2026-12-03T11:00:00.000Z"
+  },
+  {
+    "id": "a1000000-0000-4000-8000-000000000004",
+    "title": "Clean Architecture",
+    "description": "Yazılım mimarisi ve katmanlı uygulama tasarımı.",
+    "status": "borrowed",
+    "priority": "medium",
+    "assignee": "Ahmet Yılmaz",
+    "createdAt": "2026-12-04T12:00:00.000Z",
+    "updatedAt": "2026-12-04T12:00:00.000Z"
+  },
+  {
+    "id": "a1000000-0000-4000-8000-000000000005",
+    "title": "The Pragmatic Programmer",
+    "description": "Yazılım geliştirme süreçleri ve pratik yaklaşımlar.",
+    "status": "archived",
+    "priority": "low",
+    "assignee": "Mehmet Kaya",
+    "createdAt": "2026-12-05T13:00:00.000Z",
+    "updatedAt": "2026-12-05T13:00:00.000Z"
+  },
+  {
+    "id": "a1000000-0000-4000-8000-000000000006",
+    "title": "Express.js API Rehberi",
+    "description": "REST API geliştirme ve middleware kullanımı.",
+    "status": "available",
+    "priority": "low",
+    "assignee": "Ayşe Demir",
+    "createdAt": "2026-12-06T14:00:00.000Z",
+    "updatedAt": "2026-12-06T14:00:00.000Z"
+  },
+  {
+    "id": "00ccd361-223e-4002-a147-aa7dd632c805",
+    "title": "AB",
+    "description": "Test",
+    "status": "available",
+    "priority": "urgent",
+    "assignee": "",
+    "createdAt": "2026-12-11T18:45:38.152Z",
+    "updatedAt": "2026-12-11T18:45:38.152Z"
+  },
+  {
+    "id": "3cb087f5-81c7-4965-a12f-d5432ba87f78",
+    "title": "Node.js Rehberi",
+    "description": "Backend geliştirme eğitim kaynağı.",
+    "status": "available",
+    "priority": "high",
+    "assignee": "Ahmet Yılmaz",
+    "createdAt": "2026-12-11T18:46:50.876Z",
+    "updatedAt": "2026-12-11T18:46:50.876Z"
+  },
+  {
+    "id": "410cd1b7-505d-4fbd-90ae-5d42eae0c57a",
+    "title": "Node.js Rehberi",
+    "description": "Backend geliştirme eğitim kaynağı.",
+    "status": "available",
+    "priority": "high",
+    "assignee": "Ahmet Yılmaz",
+    "createdAt": "2026-12-11T18:49:00.371Z",
+    "updatedAt": "2026-12-11T18:49:00.371Z"
+  },
+  {
+    "id": "2320f25d-1caf-42e5-b6ff-8c2c0dcb6d01",
+    "title": "Design Patterns",
+    "description": "Güncellenmiş yazılım tasarım desenleri kaynağı.",
+    "status": "borrowed",
+    "priority": "medium",
+    "assignee": "Mehmet Kaya",
+    "createdAt": "2026-12-13T16:27:07.781Z",
+    "updatedAt": "2026-12-13T16:27:07.781Z"
+  }
+]
